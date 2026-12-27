@@ -39,3 +39,17 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: false
+
+  ios-fiche:
+    name: Lis l'hébreu - fiche App Store (textes + captures)
+    instance_type: mac_mini_m4
+    max_build_duration: 30
+    integrations:
+      app_store_connect: menorah_asc
+    environment:
+      xcode: latest
+    scripts:
+      - name: Clé App Store Connect
+        script: python3 fastlane/make_key.py
+      - name: Envoyer la fiche et les captures
+        script: fastlane deliver
