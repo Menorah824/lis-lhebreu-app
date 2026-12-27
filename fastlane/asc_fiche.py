@@ -113,8 +113,7 @@ try:
     call("PATCH", f"/v1/appInfos/{info_id}",
          {"data": {"type": "appInfos", "id": info_id, "relationships": {
              "primaryCategory": {"data": {"type": "appCategories", "id": "EDUCATION"}},
-             "secondaryCategory": {"data": {"type": "appCategories", "id": "GAMES"}},
-             "secondarySubcategoryOne": {"data": {"type": "appCategories", "id": "GAMES_EDUCATIONAL"}}}}})
+             "secondaryCategory": {"data": {"type": "appCategories", "id": "GAMES"}}}}})
     print("Catégories : OK")
 except Exception as e:
     print("Catégories : à faire à la main", e)
