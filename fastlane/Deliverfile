@@ -1,0 +1,14 @@
+app_identifier "fr.menorah.lislhebreu"
+api_key_path "fastlane/asc_key.json"
+metadata_path "fastlane/metadata"
+screenshots_path "fastlane/screenshots"
+skip_binary_upload true
+skip_app_version_update true
+overwrite_screenshots true
+force true
+submit_for_review false
+run_precheck_before_submit false
+languages ["fr-FR"]
+primary_category "EDUCATION"
+secondary_category "GAMES"
+secondary_first_sub_category "GAMES_EDUCATIONAL"
