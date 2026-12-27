@@ -706,7 +706,7 @@ function music(){try{if(musicOn)bgm.play().catch(()=>{});else bgm.pause()}catch(
 function unlockSpeech(){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- état ---------- */
-const CHARS=[{id:'arie',name:'Arié',img:'arie.jpg'},{id:'yossi',name:'Yaacov',img:'yossi.jpg'},{id:'sarah',name:'Perla',img:'sarah.jpg'},{id:'rivka',name:'Batia',img:'rivka.jpg'},{id:'yinone',name:'Yinon',img:'yinone.jpg'},{id:'edel',name:'Eidel',img:'edel.jpg'}];
+const CHARS=[{id:'arie',name:'Arié',img:'arie.jpg'},{id:'yossi',name:'Yaacov',img:'yossi.jpg'},{id:'sarah',name:'Perle',img:'sarah.jpg'},{id:'rivka',name:'Batia',img:'rivka.jpg'},{id:'yinone',name:'Yinon',img:'yinone.jpg'},{id:'edel',name:'Eidel',img:'edel.jpg'}];
 const RUN={arie:[13,.422],yossi:[14,.47],sarah:[15,.615],rivka:[17,.6],yinone:[14,.4725],edel:[16,.49]};/* [images, largeur/hauteur] */
 const BGS=['bg0.jpg','bg3.jpg','bg1.jpg'];
 /* une promenade = un objet à rapporter pour la table de Chabbat : [image, texte, texte lu] */
@@ -739,7 +739,7 @@ function toMenu(){run++;hush();stopRun();mode='menu';setBg(2);renderMap();layer(
 /* phrases d'histoire enregistrées (voix-h.mp3) : [début, durée] */
 [[0,5.44],[5.79,5.6],[11.74,6.06],[18.15,5.95],[24.449,5.33],[30.129,4.99],[35.469,6.149],[41.968,5.56],[47.878,6.039],[54.267,5.84],[60.457,6.08],[66.887,2.789],[70.026,2.569],[72.946,3.209],[76.505,3.409],[80.264,3.019],[83.634,3.979],[87.963,5.119],[93.433,3.52],[97.303,3.359],[101.012,1.309]].forEach((x,i)=>VJ['h:'+i]=['h',...x]);
 /* syllabes refaites : « ch » sans t, « r » français */
-Object.assign(VJ,{'s:cha':['h',102.671,.48],'s:chi':['h',103.501,.33],'s:ché':['h',104.181,.33],'s:cho':['h',104.861,.49],'s:ra':['h',105.701,.49],'s:ri':['h',106.541,.45],'s:ro':['h',107.341,.34],'s:rou':['h',108.031,.49],'w:rabbi':['h',108.871,.44],'n:arie':['i',0,3.28],'n:yossi':['i',3.676,3.52],'n:sarah':['i',7.588,3.15],'n:rivka':['i',11.129,2.91],'n:yinone':['i',14.43,4.16],'n:edel':['m',7.079,3.287]});
+Object.assign(VJ,{'s:cha':['h',102.671,.48],'s:chi':['h',103.501,.33],'s:ché':['h',104.181,.33],'s:cho':['h',104.861,.49],'s:ra':['h',105.701,.49],'s:ri':['h',106.541,.45],'s:ro':['h',107.341,.34],'s:rou':['h',108.031,.49],'w:rabbi':['h',108.871,.44],'n:arie':['i',0,3.28],'n:yossi':['i',3.676,3.52],'n:sarah':['m',10.716,3.123],'n:rivka':['i',11.129,2.91],'n:yinone':['i',14.43,4.16],'n:edel':['m',7.079,3.287]});
 /* phrase d'histoire puis consigne ; voix de l'appareil seulement si l'enregistrement ne se charge pas */
 function narr(txt,keys,fb,h){
  hush();if(h!=null&&!vFailed)return voice(['h:'+h,...(keys||[])],[[txt,'fr'],...(keys?[[fb||'','fr']]:[])]);if(!soundOn)return;const tok=voice.tok;let gone=false;
@@ -1006,7 +1006,7 @@ K$('#kOCard').addEventListener('click',e=>{const b=e.target.closest('.kch .ktile
  if(x===ot.s){olock=true;if(!oErr)memHit('s:'+ot.s,true);b.classList.add('ok');os++;sfx('correct',.6);buddy('yay');V(['p:bravo','s:'+ot.s],'Bravo ! '+sp(ot.s));K$('#kOCard .kdots').outerHTML=dots(os);setTimeout(()=>os>=ROUND?winCard(K$('#kOCard'),()=>{os=0;oAsk()}):oAsk(),1900)}
  else if(!b.classList.contains('no')){if(!oErr){oErr=true;memHit('s:'+ot.s,false,'s:'+x)}b.classList.add('no');sfx('wrong',.5);buddy('sad');V(['p:non_ca','s:'+x,'p:trouve_syll','s:'+ot.s],"Non ! Ça, c'est "+sp(x)+' ! Trouve la syllabe : '+sp(ot.s))}});
 /* Dis-la */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SR=window.Capacitor?null:(window.SpeechRecognition||window.webkitSpeechRecognition);
 const VR=[['alef','aleph','alephe','alefe','allef','halef','alf','allez','elef','olef','aleffe','alev'],['bet','beth','bete','bette','bait','beit','baith','bett','bed','bets'],['guimel','gimel','guimelle','kimel','guimmel','gimmel','guymel','guimele','dimel'],['dalet','daleth','dalette','dallet','dalett','dalait'],['he','hey','eh','et','ai','hai','haie','hais','hee'],['vav','vave','vaf','wav','va','vavv'],['zayin','zain','zaine','zayine','zen','zaiyn','zaille','zaye','zaiine'],['het','heth','khet','ret','rhet','hette','hait','rette','chet','kheth','raite','rait'],['tet','teth','tete','tette','tait','taite','tett'],['youd','yod','yud','youde','iod','iode','yode','youte'],['kaf','caf','kaff','kafe','cafe','caffe','khaf'],['lamed','lamede','lamedh','lamette','lamaid','lamaide','lamet','lameth'],['mem','meme','mam','maime','memes','mame'],['noun','noune','nun','noon','nounou','none'],['samekh','samek','samech','samer','samere','samec','sameck','sameh','samedi'],['ayin','ayine','ain','aine','haine','ayn','aille','ahin','hayine'],['pe','pay','pet','paix','pai','pei','pes','pey'],['tsadik','tsadi','sadik','tsadiq','sadique','sadi','tsadick','sadiq','tsadek'],['kouf','kof','koff','couf','couffe','kuf','kouffe','coffe'],['rech','resh','reche','reich','raiche','reish','rache','resch','rash'],['chin','chine','shin','chinn','shine','chiine'],['tav','tave','taf','tabe','tavv','tafe']];
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
@@ -1033,7 +1033,7 @@ function listen(){if(micOff||sLock)return;if(listening){try{rec.stop()}catch(e){
  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){blocked=true;noMic("Le micro n'est pas autorisé ici : dis la lettre à un parent, qui touche ✓ ou ✗.")}};
  rec.onend=()=>{listening=false;micUI(false);if(!got&&!blocked&&!sLock)V(['p:entendu'],"Je n'ai pas bien entendu. Redis-le !")};
  try{rec.start();listening=true;micUI(true)}catch(e){listening=false;micUI(false)}}
-if(micOff)noMic('Sur cet appareil, le micro ne marche pas ici : dis la lettre à un parent, qui touche ✓ ou ✗.');
+if(micOff)noMic(window.Capacitor?'Dis la lettre à voix haute à un parent : il touche ✓ si c’est juste, ✗ sinon.':'Sur cet appareil, le micro ne marche pas ici : dis la lettre à un parent, qui touche ✓ ou ✗.');
 K$('#kMic').onclick=listen;K$('#kSHear').onclick=sAsk;K$('#kSHint').onclick=()=>{if(!sLock)sShow()};K$('#kSYes').onclick=sGood;K$('#kSNo').onclick=sBad;
 
 
@@ -1194,7 +1194,7 @@ K$('#kPCard').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b
 
 /* ---------- accueil des jeux (grille) ---------- */
 const GAMES=[['learn','g2','א','Découvrir','Les lettres et leurs mots'],['find','g1','בּ','Lettres','Trouve la lettre'],['son','g4','בָּ','Sons','Trouve le son'],['fus','g5','🧩','b + a = ba','Construis le son'],
- ['mots','g3','שָׁלוֹם','Mots','Lis avec moi'],['jum','g2','ד ר','Jumelles','Lettres qui se ressemblent'],['tra','g4','✍️','Tracer','Écris avec ton doigt'],['say','g1','🎤','Dis-la !','Dis la lettre au micro'],['pri','g0','מוֹדֶה','Prières','Modé Ani · Chema'],['liv','g3','📖','Mon livre','Le Chabbat d’Arié'],['vid','g2','🎬','Vidéo','J’apprends mon Aleph Bet']];
+ ['mots','g3','שָׁלוֹם','Mots','Lis avec moi'],['jum','g2','ד ר','Jumelles','Lettres qui se ressemblent'],['tra','g4','✍️','Tracer','Écris avec ton doigt'],['say','g1','🎤','Dis-la !',window.Capacitor?'Dis la lettre à un parent':'Dis la lettre au micro'],['pri','g0','מוֹדֶה','Prières','Modé Ani · Chema'],['liv','g3','📖','Mon livre','Le Chabbat d’Arié'],['vid','g2','🎬','Vidéo','J’apprends mon Aleph Bet']];
 window.renderHub=()=>{const n=revCount(),d=revDone();
  K$('#kHub').innerHTML=`<div class="khub"><button class="hc wide g0${d?' done':''}" data-g="rev"><span class="ic">${d?'✅':'⭐'}</span><b>Révision du jour</b><small>${d?'Faite aujourd’hui, bravo !':n?n+' à revoir aujourd’hui':'Rien à revoir pour l’instant'}</small>${n&&!d?`<span class="bdg">${n}</span>`:''}</button>
  <button class="hc wide g4" data-g="alb"><span class="ic">📒</span><b>Mon album</b><small>${ALB.size} / 22 autocollants</small></button>
