@@ -1,0 +1,41 @@
+# Recette Codemagic : construit l'appli iPhone « Lis l'hébreu avec Arié » et l'envoie sur App Store Connect.
+# Rien n'est soumis à l'examen d'Apple automatiquement : l'envoi pour examen se fait à la main.
+workflows:
+  ios-app-store:
+    name: Lis l'hébreu iOS (App Store)
+    instance_type: mac_mini_m4
+    max_build_duration: 60
+    integrations:
+      app_store_connect: menorah_asc
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: fr.menorah.lislhebreu
+      node: 24
+      xcode: latest
+    scripts:
+      - name: Installer les dépendances
+        script: npm ci
+      - name: Créer le projet iOS
+        script: npx cap add ios
+      - name: Réglages de l'appli (icône, vertical, son)
+        script: node patch-ios.js
+      - name: Copier le jeu dans le projet iOS
+        script: npx cap sync ios
+      - name: Appliquer la signature
+        script: xcode-project use-profiles
+      - name: Numéro de build
+        script: |
+          cd ios/App
+          agvtool new-version -all $BUILD_NUMBER
+      - name: Construire l'IPA
+        script: |
+          xcode-project build-ipa \
+            --project "ios/App/App.xcodeproj" \
+            --scheme "App"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false

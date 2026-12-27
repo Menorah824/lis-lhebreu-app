@@ -1,0 +1,6 @@
+{
+  "appId": "fr.menorah.lislhebreu",
+  "appName": "Lis l'hébreu",
+  "webDir": "www",
+  "ios": {"contentInset": "never", "backgroundColor": "#7ec8f0"}
+}
