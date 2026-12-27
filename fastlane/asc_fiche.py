@@ -12,7 +12,18 @@ SHOTS = "fastlane/screenshots/" + LOCALE
 API = "https://api.appstoreconnect.apple.com"
 
 
+def resolve(v, depth=0):
+    """Codemagic peut donner la valeur sous la forme @env:NOM ou @file:chemin."""
+    v = (v or "").strip()
+    if depth < 3 and v.startswith("@env:"):
+        return resolve(os.environ.get(v[5:], ""), depth + 1)
+    if depth < 3 and v.startswith("@file:"):
+        return resolve(open(os.path.expanduser(v[6:]), encoding="utf-8").read(), depth + 1)
+    return v
+
+
 def clean_key(k):
+    k = resolve(k)
     k = k.strip().strip('"').strip("'")
     if "\\n" in k:
         k = k.replace("\\n", "\n")
@@ -30,9 +41,11 @@ def clean_key(k):
     return k
 
 
-KEY = clean_key(os.environ["APP_STORE_CONNECT_PRIVATE_KEY"])
-KID = os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"]
-ISS = os.environ["APP_STORE_CONNECT_ISSUER_ID"]
+RAW = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip()
+print("Clé fournie sous forme :", "@env" if RAW.startswith("@env:") else "@file" if RAW.startswith("@file:") else "texte", "| commence par BEGIN :", "BEGIN" in resolve(RAW)[:40])
+KEY = clean_key(RAW)
+KID = resolve(os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"])
+ISS = resolve(os.environ["APP_STORE_CONNECT_ISSUER_ID"])
 
 
 def token():
