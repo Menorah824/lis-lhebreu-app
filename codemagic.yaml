@@ -53,3 +53,50 @@ workflows:
         script: python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
       - name: Envoyer la fiche et les captures
         script: python3 fastlane/asc_fiche.py
+
+  android-keygen:
+    name: Lis l'hébreu Android - créer la clé d'envoi (une seule fois)
+    instance_type: linux_x2
+    max_build_duration: 15
+    environment:
+      groups:
+        - android_keys
+      java: 21
+    scripts:
+      - name: Créer la clé d'envoi Google Play
+        script: |
+          keytool -genkeypair -keystore upload.jks -storetype PKCS12 -alias upload \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$KS_PASS" -keypass "$KS_PASS" \
+            -dname "CN=Menorah, O=Menorah, C=FR"
+          keytool -list -keystore upload.jks -storepass "$KS_PASS" | grep -i "SHA"
+    artifacts:
+      - upload.jks
+
+  android-play:
+    name: Lis l'hébreu Android (Google Play)
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      groups:
+        - android_keys
+      node: 24
+      java: 21
+    scripts:
+      - name: Installer les dépendances
+        script: npm ci
+      - name: Créer le projet Android
+        script: npx cap add android
+      - name: Réglages de l'appli (icône, vertical, version, signature)
+        script: node patch-android.js
+      - name: Copier le jeu dans le projet Android
+        script: npx cap sync android
+      - name: Construire l'AAB signé
+        script: |
+          echo "$KS_B64" | base64 --decode > "$CM_BUILD_DIR/upload.jks"
+          export KS_PATH="$CM_BUILD_DIR/upload.jks"
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
